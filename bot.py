@@ -23,17 +23,18 @@ logs.create_index("created_at", expireAfterSeconds=RETENTION_SECONDS)
 
 # --- Bot Setup ---
 bot = telebot.TeleBot(BOT_TOKEN, threaded=True)
+
 @bot.message_handler(commands=["start"])
 def send_welcome(message):
-    bot.reply_to(
-        message,
-        "⏱ *Welcome to Time Stamp Bot!*\n\n"
-        "I record the live server arrival time of group messages down to the *millisecond* (IST).\n\n"
-        "*How to use:*\n"
+    print(f"/start received from {message.from_user.id}", flush=True)
+    bot.send_message(
+        message.chat.id,
+        "Welcome to Time Stamp Bot!\n\n"
+        "I record the live server arrival time of group messages down to the millisecond (IST).\n\n"
+        "How to use:\n"
         "• Add me to your group.\n"
-        "• Reply to any logged message with `/time` or `/ms` to see its exact arrival time and Message ID.\n\n"
-        "_(Note: Timestamps are stored for 30 days and only recorded for messages sent while I'm active.)_",
-        parse_mode="Markdown",
+        "• Reply to any logged message with /time or /ms to see its exact arrival time and Message ID.\n\n"
+        "(Note: Timestamps are stored for 30 days and only recorded for messages sent while I'm active.)",
     )
     
 @bot.message_handler(commands=["ms", "time"])
